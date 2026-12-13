@@ -14,12 +14,32 @@ bool brkhandler(INTERPRETERBRKINFO info) {
 int GONBRAINFUCK::Run() {
     if (!mRunInfo.IsRun) return 0;
 
-    std::string* inCodePtr = &mRunInfo.InCode;
+    std::string NowCode = mRunInfo.InCode;
 
+    for (int i = 0; i < mRunInfo.PipeLine.size(); ++i) {
+        CONVERTSTEP& nowPipeLineStep = mRunInfo.PipeLine[i];
+        if (nowPipeLineStep.NowLanguage == ALLLANGUAGETYPE::Ook) {
+            if (nowPipeLineStep.ToLanguage == ALLLANGUAGETYPE::BrainFuck) {
+                OOKCOMPILER ookCompiler{};
+                ookCompiler.Set(NowCode.c_str());
+                OOKCOMPILERRESULT r = ookCompiler.Compile();
+                if (r != OOKCOMPILERRESULT::OK) { return 1; } // TASK: エラーメッセージ
+                NowCode = ookCompiler.GetBrainfuckCode();
+            }
+        }
+        if (nowPipeLineStep.NowLanguage == ALLLANGUAGETYPE::BrainFuck) {
+            if (nowPipeLineStep.ToLanguage == ALLLANGUAGETYPE::Ook) {
+                OOKCOMPILER ookCompiler{};
+                ookCompiler.SetBrainfuckCode(NowCode.c_str());
+                OOKDECOMPILERRESULT r = ookCompiler.DeCompile();
+                if (r != OOKDECOMPILERRESULT::OK) { return 1; } // TASK: エラーメッセージ
+                NowCode = ookCompiler.GetOokCode();
+            }
+        }
+    }
     
 
-    std::string& inCode = *inCodePtr;
-std::cout << inCode << std::endl;
+std::cout << NowCode << std::endl;
 
 
 

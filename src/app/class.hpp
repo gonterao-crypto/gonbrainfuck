@@ -28,6 +28,12 @@ enum class OUTLANGUAGETYPE {
     Ook = 3
 };
 
+enum class ALLLANGUAGETYPE {
+    BrainFuck = 1,
+    JPBrainCrash = 2,
+    Ook = 3
+};
+
 enum class INFCMODE {
     File,
     InlineCode
@@ -44,6 +50,19 @@ enum class RUNMODE {
     ConvertRun
 };
 
+enum class CONVERTSTEPTYPE {
+    Compile,
+    Decompile
+};
+
+struct CONVERTSTEP {
+    CONVERTSTEPTYPE Type = CONVERTSTEPTYPE::Compile;
+    ALLLANGUAGETYPE NowLanguage = ALLLANGUAGETYPE::BrainFuck;
+    ALLLANGUAGETYPE ToLanguage = ALLLANGUAGETYPE::BrainFuck;
+
+    std::string Str{};
+};
+
 struct RUNINFO {
     INLANGUAGETYPE InType = INLANGUAGETYPE::BrainFuck;
     OUTLANGUAGETYPE OutType = OUTLANGUAGETYPE::BrainFuck;
@@ -54,6 +73,8 @@ struct RUNINFO {
     std::string OutFilepath{};
     std::ostream* LogFilePath = nullptr;
     bool IsRun = true;
+    RUNMODE RunMode = RUNMODE::ConvertRun;
+    std::vector<CONVERTSTEP> PipeLine{};
 };
 
 class GONBRAINFUCK {
@@ -62,5 +83,6 @@ class GONBRAINFUCK {
         int Run();
     private:
         PARSENAMETYPE ArgsParseShortName(std::string_view s);
+        void CreatePipeLine();
         RUNINFO mRunInfo{};
 };
