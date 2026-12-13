@@ -71,7 +71,7 @@ int GONBRAINFUCK::ArgsParse(int argc, char* argv[]) {
         for (int i = 0; i < b.length(); ++i) {
             if (GetStringChar(b, i) == '-') {
                 ++i;
-                if (GetStringChar(b, i + 1) == '-') {
+                if (GetStringChar(b, i) == '-') {
                     ++i;
                     std::string_view s = GetNextString(i, b);
 
