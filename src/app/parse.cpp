@@ -13,18 +13,18 @@ char GetStringChar(const std::string& a, int index) {
     return a[index];
 }
 
-bool IsESChar(char c) {
+bool IsESChar(char c, bool isZero = true) {
     if (c == ' ') {
         return true;
     } else if (c == '=') {
         return true;
-    } else if (c == '\0') {
+    } else if (c == '\0' && isZero) {
         return true;
     }
     return false;
 }
 
-bool IsESKChar(char c) {
+bool IsESKChar(char c, bool isZero = true) {
     if (IsESChar(c)) {
         return true;
     } else if (c == ',') {
@@ -34,17 +34,17 @@ bool IsESKChar(char c) {
 }
 
 
-void ESSkip(int& i, const std::string& b, bool (*ishandler)(char c) = IsESChar) {
-    while ( ishandler( GetStringChar(b, i) ) ) {
+void ESSkip(int& i, const std::string& b, bool (*ishandler)(char c, bool isZero) = IsESChar) {
+    while ( ishandler( GetStringChar(b, i), false ) ) {
         ++i;
     }
 }
 
 
-std::string_view GetNextString(int& i, const std::string& b, bool (*ishandler)(char c) = IsESChar) {
+std::string_view GetNextString(int& i, const std::string& b, bool (*ishandler)(char c, bool isZero) = IsESChar) {
     ESSkip(i, b, ishandler);
     int startPos = i;
-    while ( !ishandler( GetStringChar(b, i) ) ) {
+    while ( !ishandler( GetStringChar(b, i), true ) ) {
         ++i;
     }
     std::string_view t = b;
