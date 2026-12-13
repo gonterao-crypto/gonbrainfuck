@@ -1,1 +1,1 @@
-.\program.exe -i="aaaa",i="aaab"
+.\program.exe -f="tests/HelloWorld.ook"

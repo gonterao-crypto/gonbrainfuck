@@ -3,7 +3,7 @@
 #include <string_view>
 #include <iostream>
 #include INCLUDE_INDEX(../log)
-
+#include "helper.hpp"
 
 
 char GetStringChar(const std::string& a, int index) {
@@ -48,6 +48,9 @@ PARSENAMETYPE GONBRAINFUCK::ArgsParseShortName(std::string_view s) {
     } else if (s == "i") {
         mRunInfo.InMode = INFCMODE::InlineCode;
         return PARSENAMETYPE::Code;
+    } else if (s == "f") {
+        mRunInfo.InMode = INFCMODE::File;
+        return PARSENAMETYPE::Path;
     }
     return PARSENAMETYPE::None;
 }
@@ -94,6 +97,15 @@ int GONBRAINFUCK::ArgsParse(int argc, char* argv[]) {
                             std::string_view t = GetNextString(i, b, IsESKChar);
                             if (s == "i") {
                                 mRunInfo.InCode = t;
+                            } else if (s == "f") {
+                                mRunInfo.InFilepath = t;
+                                fs::path path = mRunInfo.InFilepath;
+                                ALLLANGUAGETYPE pathlanguage = GetLanguageTypeForExt(path);
+                                if (pathlanguage == ALLLANGUAGETYPE::BrainFuck) {
+                                    mRunInfo.InType = INLANGUAGETYPE::BrainFuck;
+                                } else if (pathlanguage == ALLLANGUAGETYPE::Ook) {
+                                    mRunInfo.InType = INLANGUAGETYPE::Ook;
+                                }
                             }
                         }
                         IsFirst = false;

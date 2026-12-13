@@ -1,5 +1,8 @@
 #include "class.hpp"
 #include <iostream>
+#include <fstream>
+
+
 
 bool brkhandler(INTERPRETERBRKINFO info) {
     std::cout << "<<Break POINT>>" << std::endl;
@@ -14,7 +17,21 @@ bool brkhandler(INTERPRETERBRKINFO info) {
 int GONBRAINFUCK::Run() {
     if (!mRunInfo.IsRun) return 0;
 
-    std::string NowCode = mRunInfo.InCode;
+    CreatePipeLine();
+
+    std::string NowCode{};
+    if (mRunInfo.InMode == INFCMODE::InlineCode) {
+        NowCode = mRunInfo.InCode;
+    } else if (mRunInfo.InMode == INFCMODE::File) {
+        std::ifstream ifs(mRunInfo.InFilepath);
+        if (!ifs.is_open()) { return 1; } // TASK: エラーメッセージ
+
+        std::string t{};
+        while (std::getline(ifs, t)) {
+            NowCode += t;
+        }
+    }
+
 
     for (int i = 0; i < mRunInfo.PipeLine.size(); ++i) {
         CONVERTSTEP& nowPipeLineStep = mRunInfo.PipeLine[i];
@@ -57,21 +74,7 @@ std::cout << NowCode << std::endl;
     OOKCOMPILER ookcompiler{};
     const char* ookHelloWorld = ookcompilersub.GetOokCode();
     ookcompiler.SetGonExtMode(true);
-
-    "Ook. Ook. Ook. Ook. Ook. Ook. Ook. Ook. Ook. Ook. Ook. Ook. Ook. Ook. Ook. Ook. "
-    "Ook! Ook? Ook. Ook? Ook. Ook. Ook. Ook. Ook. Ook. Ook. Ook. Ook! Ook? Ook. Ook? "
-    "Ook. Ook. Ook. Ook. Ook. Ook? Ook. Ook. Ook. Ook. Ook. Ook. Ook. Ook? Ook. Ook. "
-    "Ook. Ook. Ook. Ook. Ook. Ook? Ook. Ook. Ook? Ook. Ook? Ook. Ook? Ook. Ook? Ook. "
-    "Ook! Ook! Ook? Ook! Ook. Ook? Ook. Ook. Ook. Ook? Ook. Ook. Ook. Ook? Ook! Ook! "
-    "Ook. Ook? Ook. Ook? Ook. Ook. Ook! Ook? Ook? Ook. Ook? Ook! Ook? Ook. Ook! Ook! "
-    "Ook? Ook! Ook. Ook? Ook. Ook? Ook! Ook. Ook. Ook? Ook! Ook! Ook! Ook! Ook! Ook! "
-    "Ook! Ook. Ook. Ook. Ook. Ook. Ook. Ook. Ook. Ook. Ook. Ook. Ook. Ook. Ook. Ook. "
-    "Ook! Ook. Ook! Ook. Ook. Ook. Ook. Ook. Ook. Ook. Ook! Ook. Ook. Ook? Ook. Ook? "
-    "Ook! Ook. Ook? Ook. Ook! Ook! Ook! Ook. Ook? Ook. Ook! Ook. Ook. Ook. Ook. Ook. "
-    "Ook. Ook. Ook! Ook. Ook! Ook! Ook! Ook! Ook! Ook! Ook! Ook! Ook! Ook! Ook! Ook! "
-    "Ook! Ook. Ook! Ook! Ook! Ook! Ook! Ook! Ook! Ook! Ook! Ook! Ook! Ook! Ook! Ook! "
-    "Ook! Ook! Ook! Ook. Ook. Ook? Ook. Ook? Ook. Ook. Ook! Ook. Ook. Ook? Ook. Ook. "
-    "Ook. Ook. Ook! Ook. ";
+;
     
     std::cout << ookHelloWorld << std::endl;
 
