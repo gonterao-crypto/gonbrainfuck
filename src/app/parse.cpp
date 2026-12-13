@@ -84,7 +84,7 @@ int GONBRAINFUCK::ArgsParse(int argc, char* argv[]) {
                     } else if (s == "imfile") {
                         std::string_view t = GetNextString(i, b);
                         mRunInfo.InMode = INFCMODE::File;
-                        mRunInfo.InType = t;
+                        mRunInfo.InFilepath = t;
                     }
                 } else {
 
