@@ -77,7 +77,12 @@ int GONBRAINFUCK::ArgsParse(int argc, char* argv[]) {
                         mRunInfo.IsRun = false;
                     } else if (s == "inlinecode") {
                         std::string_view t = GetNextString(i, b);
+                        mRunInfo.InMode = INFCMODE::InlineCode;
                         mRunInfo.InCode = t;
+                    } else if (s == "imfile") {
+                        std::string_view t = GetNextString(i, b);
+                        mRunInfo.InMode = INFCMODE::File;
+                        mRunInfo.InType = t;
                     }
                 } else {
 
