@@ -11,7 +11,23 @@ bool brkhandler(INTERPRETERBRKINFO info) {
     return true;
 }
 
-int GONBRAINFUCK::run() {
+int GONBRAINFUCK::Run() {
+    if (!mRunInfo.IsRun) return 0;
+
+    std::string* inCodePtr = &mRunInfo.InCode;
+
+    
+
+    std::string& inCode = *inCodePtr;
+std::cout << inCode << std::endl;
+
+
+
+
+    
+    /*
+    
+    
     OOKCOMPILER ookcompilersub{};
     ookcompilersub.SetBrainfuckCode("++++++++[>++++[>++>+++>+++>+<<<<-]>+>+>->>+[<]<-]>>.>---.+++++++..+++.>>.<-.<.+++.------.--------.>>+.>++.#");
     ookcompilersub.SetGonExtMode(true);
@@ -21,7 +37,7 @@ int GONBRAINFUCK::run() {
     OOKCOMPILER ookcompiler{};
     const char* ookHelloWorld = ookcompilersub.GetOokCode();
     ookcompiler.SetGonExtMode(true);
-    /*
+
     "Ook. Ook. Ook. Ook. Ook. Ook. Ook. Ook. Ook. Ook. Ook. Ook. Ook. Ook. Ook. Ook. "
     "Ook! Ook? Ook. Ook? Ook. Ook. Ook. Ook. Ook. Ook. Ook. Ook. Ook! Ook? Ook. Ook? "
     "Ook. Ook. Ook. Ook. Ook. Ook? Ook. Ook. Ook. Ook. Ook. Ook. Ook. Ook? Ook. Ook. "
@@ -37,7 +53,6 @@ int GONBRAINFUCK::run() {
     "Ook! Ook! Ook! Ook. Ook. Ook? Ook. Ook? Ook. Ook. Ook! Ook. Ook. Ook? Ook. Ook. "
     "Ook. Ook. Ook! Ook. ";
     
-    */
     std::cout << ookHelloWorld << std::endl;
 
 
@@ -60,5 +75,6 @@ int GONBRAINFUCK::run() {
     } else {
         std::cout << GetOOKCOMPILERRESULTStr(r) << std::endl;
     }
+    */
     return 0;
 }

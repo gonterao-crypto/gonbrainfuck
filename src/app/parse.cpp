@@ -1,0 +1,115 @@
+#include "class.hpp"
+#include <string>
+#include <string_view>
+#include <iostream>
+#include INCLUDE_INDEX(../log)
+
+
+
+char GetStringChar(const std::string& a, int index) {
+    if (a.length() <= index) {
+        return '\0';
+    }
+    return a[index];
+}
+
+bool IsESChar(char c) {
+    if (c == ' ') {
+        return true;
+    } else if (c == '=') {
+        return true;
+    }
+    return false;
+}
+
+bool IsESKChar(char c) {
+    if (IsESChar(c)) {
+        return true;
+    } else if (c == ',') {
+        return true;
+    }
+    return false;
+}
+
+
+std::string_view GetNextString(int& i, const std::string& b, bool (*ishandler)(char c) = IsESChar) {
+    int startPos = i;                            
+    while ( !ishandler( GetStringChar(b, i) ) ) {
+        ++i;
+    }
+    std::string_view t = b;
+    t = t.substr(startPos, i - startPos);
+    return t;
+}
+
+PARSENAMETYPE GONBRAINFUCK::ArgsParseShortName(std::string_view s) {
+    if (s == "h") {
+        mRunInfo.IsRun = false;
+    } else if (s == "i") {
+        mRunInfo.InMode = INFCMODE::InlineCode;
+        return PARSENAMETYPE::Code;
+    }
+    return PARSENAMETYPE::None;
+}
+
+int GONBRAINFUCK::ArgsParse(int argc, char* argv[]) {
+    std::string b = "";
+    for (int i = 1; i < argc; ++i) {
+        b += argv[i];
+        b += ' ';
+    }
+
+
+    if (b.empty()) {
+        mRunInfo.IsRun = false;
+    } else {
+        for (int i = 0; i < b.length(); ++i) {
+            if (GetStringChar(b, i) == '-') {
+                ++i;
+                if (GetStringChar(b, i + 1) == '-') {
+                    ++i;
+                    std::string_view s = GetNextString(i, b);
+
+                    if (s == "help") {
+                        mRunInfo.IsRun = false;
+                    } else if (s == "inlinecode") {
+                        std::string_view t = GetNextString(i, b);
+                        mRunInfo.InCode = t;
+                    }
+                } else {
+
+                    std::string_view s = b;
+                    s = s.substr(i, 1);
+
+                    bool IsFirst = true;
+                    
+                    while ( !IsESChar( GetStringChar(b, i) ) || IsFirst ) {
+                        if (!IsFirst) { ++i; }
+                        std::string_view s = b;
+                        s = s.substr(i, 1);
+                        PARSENAMETYPE a = ArgsParseShortName(s);
+
+                        if (a == PARSENAMETYPE::Path || a == PARSENAMETYPE::Code) {
+                            i += 2;
+                            std::string_view t = GetNextString(i, b, IsESKChar);
+                            if (s == "i") {
+                                mRunInfo.InCode = t;
+                            }
+                        }
+                        IsFirst = false;
+                    }
+                }
+            }
+        }
+    }
+
+
+
+    
+    if (!mRunInfo.IsRun) {
+        GConsoleOut("===Help==="); // TASK: ヘルプ画面の追加
+        return 0;
+    }
+
+    return 0;
+}

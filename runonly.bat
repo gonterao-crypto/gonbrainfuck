@@ -1,1 +1,1 @@
-.\program.exe
+.\program.exe -i="aaaa",i="aaab"
