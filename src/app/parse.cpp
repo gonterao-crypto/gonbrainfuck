@@ -18,6 +18,8 @@ bool IsESChar(char c) {
         return true;
     } else if (c == '=') {
         return true;
+    } else if (c == '\0') {
+        return true;
     }
     return false;
 }
