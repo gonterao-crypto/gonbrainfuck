@@ -92,14 +92,18 @@ int GONBRAINFUCK::ArgsParse(int argc, char* argv[]) {
                         std::string_view t = GetNextString(i, b);
                         mRunInfo.InMode = INFCMODE::InlineCode;
                         mRunInfo.InCode = t;
-                    } else if (s == "imfile") {
+                    } else if (s == "infile") {
                         std::string_view t = GetNextString(i, b);
                         mRunInfo.InMode = INFCMODE::File;
                         mRunInfo.InFilepath = t;
+
+                        SetLanguagetype(t, mRunInfo.InType);
                     } else if (s == "output") {
                         std::string_view t = GetNextString(i, b);
                         mRunInfo.OutMode = OUTFCMODE::File;
                         mRunInfo.OutFilepath = t;
+
+                        SetLanguagetype(t, mRunInfo.OutType);
                         
                     }
                 } else {
@@ -122,13 +126,7 @@ int GONBRAINFUCK::ArgsParse(int argc, char* argv[]) {
                                 mRunInfo.InCode = t;
                             } else if (s == "f") {
                                 mRunInfo.InFilepath = t;
-                                fs::path path = mRunInfo.InFilepath;
-                                ALLLANGUAGETYPE pathlanguage = GetLanguageTypeForExt(path);
-                                if (pathlanguage == ALLLANGUAGETYPE::BrainFuck) {
-                                    mRunInfo.InType = INLANGUAGETYPE::BrainFuck;
-                                } else if (pathlanguage == ALLLANGUAGETYPE::Ook) {
-                                    mRunInfo.InType = INLANGUAGETYPE::Ook;
-                                }
+                                SetLanguagetype(t, mRunInfo.InType);
                             } else if (s == "o") {
                                 mRunInfo.OutFilepath = t;
                                 SetLanguagetype(t, mRunInfo.OutType);
