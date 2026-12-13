@@ -77,7 +77,7 @@ void BRAINFUCKINTERPRETER::Start() {
         if (mIsGonextMode) {
             if (n.Type == INTERPRETERINSTRUCTIONTYPE::GONEXT_BRK) {
                 if (mBRKFunc != nullptr) {
-                    bool r = mBRKFunc({mPc, mPtr, NowCellRead().Data});
+                    bool r = mBRKFunc({mPc, mPtr, NowCellRead().Data, this});
                     if (r == false) {
                         return;
                     }

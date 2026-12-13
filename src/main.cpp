@@ -7,6 +7,10 @@
 bool brkhandler(INTERPRETERBRKINFO info) {
     std::cout << "<<Break POINT>>" << std::endl;
     std::cout << "p: " << info.Ptr << " p.value: " << info.PtrValue << " pc: " << info.PC << std::endl;
+    std::cout << "view address: ";
+    size_t a;
+    std::cin >> a;
+    std::cout << "value:" << s_c<uint32_t>(info.InterpreterPtr->GetCell(a)) << std::endl;
     return true;
 }
 

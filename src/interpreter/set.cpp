@@ -35,6 +35,10 @@ void BRAINFUCKINTERPRETER::SetHandler(bool (*BRKFunc)(INTERPRETERBRKINFO info)) 
     mBRKFunc = BRKFunc;
 }
 
+uint8_t BRAINFUCKINTERPRETER::GetCell(size_t Address) {
+    return mCells[Address].Data;
+}
+
 INTERPRETERCOMPILERESULT BRAINFUCKINTERPRETER::Compile() {
     const char* ptr = mProgram;
     while (*ptr != '\0') {
