@@ -34,8 +34,16 @@ bool IsESKChar(char c) {
 }
 
 
+void ESSkip(int& i, const std::string& b, bool (*ishandler)(char c) = IsESChar) {
+    while ( ishandler( GetStringChar(b, i) ) ) {
+        ++i;
+    }
+}
+
+
 std::string_view GetNextString(int& i, const std::string& b, bool (*ishandler)(char c) = IsESChar) {
-    int startPos = i;                            
+    ESSkip(i, b, ishandler);
+    int startPos = i;
     while ( !ishandler( GetStringChar(b, i) ) ) {
         ++i;
     }
@@ -52,6 +60,9 @@ PARSENAMETYPE GONBRAINFUCK::ArgsParseShortName(std::string_view s) {
         return PARSENAMETYPE::Code;
     } else if (s == "f") {
         mRunInfo.InMode = INFCMODE::File;
+        return PARSENAMETYPE::Path;
+    } else if (s == "o") {
+        mRunInfo.OutMode = OUTFCMODE::File;
         return PARSENAMETYPE::Path;
     }
     return PARSENAMETYPE::None;
@@ -85,6 +96,11 @@ int GONBRAINFUCK::ArgsParse(int argc, char* argv[]) {
                         std::string_view t = GetNextString(i, b);
                         mRunInfo.InMode = INFCMODE::File;
                         mRunInfo.InFilepath = t;
+                    } else if (s == "output") {
+                        std::string_view t = GetNextString(i, b);
+                        mRunInfo.OutMode = OUTFCMODE::File;
+                        mRunInfo.OutFilepath = t;
+                        
                     }
                 } else {
 
@@ -113,6 +129,9 @@ int GONBRAINFUCK::ArgsParse(int argc, char* argv[]) {
                                 } else if (pathlanguage == ALLLANGUAGETYPE::Ook) {
                                     mRunInfo.InType = INLANGUAGETYPE::Ook;
                                 }
+                            } else if (s == "o") {
+                                mRunInfo.OutFilepath = t;
+                                SetLanguagetype(t, mRunInfo.OutType);
                             }
                         }
                         IsFirst = false;

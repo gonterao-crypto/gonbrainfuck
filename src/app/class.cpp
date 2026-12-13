@@ -54,9 +54,14 @@ int GONBRAINFUCK::Run() {
             }
         }
     }
-    
+    if (mRunInfo.OutMode == OUTFCMODE::Console) {
+        std::cout << NowCode << std::endl;
+    } else if (mRunInfo.OutMode == OUTFCMODE::File) {
+        std::ofstream ofs(mRunInfo.OutFilepath);
+        if (!ofs.is_open()) { return 1; } // TASK: エラーメッセージ
+        ofs << NowCode << std::endl;
+    }
 
-std::cout << NowCode << std::endl;
 
 
 
