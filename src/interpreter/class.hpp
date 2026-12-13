@@ -35,10 +35,13 @@ struct INTERPRETERINSTRUCTION {
     size_t Arg;
 };
 
+class BRAINFUCKINTERPRETER;
+
 struct INTERPRETERBRKINFO {
     size_t PC;
     size_t Ptr;
     size_t PtrValue;
+    BRAINFUCKINTERPRETER* InterpreterPtr;
 };
 
 class BRAINFUCKINTERPRETER {
@@ -51,6 +54,7 @@ class BRAINFUCKINTERPRETER {
         void SetJPBrainCrashMode(bool flag);
         void SetGonExtMode(bool flag);
         void SetIn255Mode(bool flag);
+        uint8_t GetCell(size_t Address);
         void SetHandler(bool (*BRKFunc)(INTERPRETERBRKINFO info));
 
         INTERPRETERCOMPILERESULT Compile();
