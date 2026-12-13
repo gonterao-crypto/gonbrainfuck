@@ -29,6 +29,7 @@ int GONBRAINFUCK::Run() {
         std::string t{};
         while (std::getline(ifs, t)) {
             NowCode += t;
+            NowCode += '\n';
         }
     }
 
