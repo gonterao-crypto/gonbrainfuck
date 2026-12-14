@@ -2,9 +2,5 @@
 
 
 void BLUBCOMPILER::Set(const char* Ptr) {
-    mProgram = Ptr;
-}
-
-COMPILERRESULT BLUBCOMPILER::Compile() {
-    return COMPILERRESULT::OK;
+    mBulbCode = Ptr;
 }

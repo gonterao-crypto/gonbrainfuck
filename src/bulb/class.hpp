@@ -8,5 +8,6 @@ class BLUBCOMPILER {
         void Set(const char* Ptr);
         COMPILERRESULT Compile();
     private:
-        std::string mProgram{};
+        std::string mBlubCode{};
+        std::string mOokCode{};
 };
