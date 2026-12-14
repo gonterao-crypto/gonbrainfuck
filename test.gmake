@@ -1,4 +1,4 @@
-; aaa.gmake
+; test.gmake
 ^files
     -white
     @*.cpp
