@@ -1,7 +1,7 @@
 #include "class.hpp"
 
 
-OOKCOMPILERRESULT OOKCOMPILER::Compile() {
+COMPILERRESULT OOKCOMPILER::Compile() {
     std::vector<OOKCOMPILERTOKEN> tokens{};
 
     std::string buffer{};
@@ -30,7 +30,7 @@ OOKCOMPILERRESULT OOKCOMPILER::Compile() {
                     tokens.push_back(OOKCOMPILERTOKEN::Question);
                 } else {
                     if (!mIsComment) {
-                        return OOKCOMPILERRESULT::InvalidToken;
+                        return COMPILERRESULT::OOK_InvalidToken;
                     }
                 }
                 buffer = "";
@@ -47,7 +47,7 @@ OOKCOMPILERRESULT OOKCOMPILER::Compile() {
 
 
     if (tokens.size() % 2 != 0) {
-        return OOKCOMPILERRESULT::InvalidOOKCount;
+        return COMPILERRESULT::OOK_InvalidOOKCount;
     }
 
     mBrainfuckCode = "";
@@ -65,7 +65,7 @@ OOKCOMPILERRESULT OOKCOMPILER::Compile() {
                 if (mIsGonextMode) {
                     mBrainfuckCode += '#';
                 } else {
-                    return OOKCOMPILERRESULT::UndefinedQQ;
+                    return COMPILERRESULT::OOK_UndefinedQQ;
                 }
             };
             if (n == OOKCOMPILERTOKEN::Dot) mBrainfuckCode += '<';
@@ -78,5 +78,5 @@ OOKCOMPILERRESULT OOKCOMPILER::Compile() {
         }
     }
 
-    return OOKCOMPILERRESULT::OK;
+    return COMPILERRESULT::OK;
 }

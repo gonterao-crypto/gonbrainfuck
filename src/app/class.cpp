@@ -40,8 +40,8 @@ int GONBRAINFUCK::Run() {
             if (nowPipeLineStep.ToLanguage == ALLLANGUAGETYPE::BrainFuck) {
                 OOKCOMPILER ookCompiler{};
                 ookCompiler.Set(NowCode.c_str());
-                OOKCOMPILERRESULT r = ookCompiler.Compile();
-                if (r != OOKCOMPILERRESULT::OK) { return 1; } // TASK: エラーメッセージ
+                COMPILERRESULT r = ookCompiler.Compile();
+                if (r != COMPILERRESULT::OK) { return 1; } // TASK: エラーメッセージ
                 NowCode = ookCompiler.GetBrainfuckCode();
             }
         }
@@ -49,8 +49,8 @@ int GONBRAINFUCK::Run() {
             if (nowPipeLineStep.ToLanguage == ALLLANGUAGETYPE::Ook) {
                 OOKCOMPILER ookCompiler{};
                 ookCompiler.SetBrainfuckCode(NowCode.c_str());
-                OOKDECOMPILERRESULT r = ookCompiler.DeCompile();
-                if (r != OOKDECOMPILERRESULT::OK) { return 1; } // TASK: エラーメッセージ
+                DECOMPILERRESULT r = ookCompiler.DeCompile();
+                if (r != DECOMPILERRESULT::OK) { return 1; } // TASK: エラーメッセージ
                 NowCode = ookCompiler.GetOokCode();
             }
         }
@@ -72,8 +72,8 @@ int GONBRAINFUCK::Run() {
         interpreter.SetOutStream(&(std::cout));
         interpreter.SetInStream(&(std::cin));
         interpreter.Init();
-        INTERPRETERCOMPILERESULT r2 = interpreter.Compile();
-        if (r2 == INTERPRETERCOMPILERESULT::OK) { // TASK: エラーメッセージ
+        COMPILERRESULT r2 = interpreter.Compile();
+        if (r2 == COMPILERRESULT::OK) { // TASK: エラーメッセージ
             interpreter.SetHandler(brkhandler);
             interpreter.Start();
         }
