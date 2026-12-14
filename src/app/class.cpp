@@ -55,12 +55,29 @@ int GONBRAINFUCK::Run() {
             }
         }
     }
-    if (mRunInfo.OutMode == OUTFCMODE::Console) {
-        std::cout << NowCode << std::endl;
-    } else if (mRunInfo.OutMode == OUTFCMODE::File) {
-        std::ofstream ofs(mRunInfo.OutFilepath);
-        if (!ofs.is_open()) { return 1; } // TASK: エラーメッセージ
-        ofs << NowCode << std::endl;
+
+    if (mRunInfo.RunMode == RUNMODE::Convert || mRunInfo.RunMode == RUNMODE::ConvertRun) {
+        if (mRunInfo.OutMode == OUTFCMODE::Console) {
+            std::cout << NowCode << std::endl;
+        } else if (mRunInfo.OutMode == OUTFCMODE::File) {
+            std::ofstream ofs(mRunInfo.OutFilepath);
+            if (!ofs.is_open()) { return 1; } // TASK: エラーメッセージ
+            ofs << NowCode << std::endl;
+        }
+    }
+
+    if (mRunInfo.RunMode == RUNMODE::Run || mRunInfo.RunMode == RUNMODE::ConvertRun) {
+        BRAINFUCKINTERPRETER interpreter{};
+        interpreter.Set(NowCode.c_str());
+        interpreter.SetOutStream(&(std::cout));
+        interpreter.SetInStream(&(std::cin));
+        interpreter.Init();
+        INTERPRETERCOMPILERESULT r2 = interpreter.Compile();
+        if (r2 == INTERPRETERCOMPILERESULT::OK) { // TASK: エラーメッセージ
+            interpreter.SetHandler(brkhandler);
+            interpreter.Start();
+        }
+
     }
 
 
