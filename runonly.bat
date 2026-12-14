@@ -1,1 +1,1 @@
-.\program.exe
+.\program.exe -f = "tests/HelloWorld.ook" -c -o    = "tests/HelloWorld.bf"
