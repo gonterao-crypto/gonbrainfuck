@@ -30,7 +30,7 @@ COMPILERRESULT OOKCOMPILER::Compile() {
                     tokens.push_back(OOKCOMPILERTOKEN::Question);
                 } else {
                     if (!mIsComment) {
-                        return COMPILERRESULT::OOK_InvalidToken;
+                        return COMPILERRESULT::InvalidToken;
                     }
                 }
                 buffer = "";
@@ -47,7 +47,7 @@ COMPILERRESULT OOKCOMPILER::Compile() {
 
 
     if (tokens.size() % 2 != 0) {
-        return COMPILERRESULT::OOK_InvalidOOKCount;
+        return COMPILERRESULT::InvalidCount;
     }
 
     mBrainfuckCode = "";
@@ -65,7 +65,7 @@ COMPILERRESULT OOKCOMPILER::Compile() {
                 if (mIsGonextMode) {
                     mBrainfuckCode += '#';
                 } else {
-                    return COMPILERRESULT::OOK_UndefinedQQ;
+                    return COMPILERRESULT::UndefinedToken;
                 }
             };
             if (n == OOKCOMPILERTOKEN::Dot) mBrainfuckCode += '<';

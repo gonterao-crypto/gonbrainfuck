@@ -4,9 +4,9 @@ enum class COMPILERRESULT {
     OK,
     NotFoundLoop,
     NotFoundEnd,
-    OOK_InvalidOOKCount,
-    OOK_InvalidToken,
-    OOK_UndefinedQQ
+    InvalidCount,
+    InvalidToken,
+    UndefinedToken
 };
 
 enum class DECOMPILERRESULT {
@@ -19,9 +19,9 @@ inline const char* GetCOMPILERRESULTStr(COMPILERRESULT a) {
         case COMPILERRESULT::OK: return "OK";
         case COMPILERRESULT::NotFoundLoop: return "NotFoundLoop";
         case COMPILERRESULT::NotFoundEnd: return "NotFoundEnd";
-        case COMPILERRESULT::OOK_InvalidOOKCount: return "OOK_InvalidOOKCount";
-        case COMPILERRESULT::OOK_InvalidToken: return "OOK_InvalidToken";
-        case COMPILERRESULT::OOK_UndefinedQQ: return "OOK_UndefinedQQ";
+        case COMPILERRESULT::InvalidCount: return "InvalidCount";
+        case COMPILERRESULT::InvalidToken: return "InvalidToken";
+        case COMPILERRESULT::UndefinedToken: return "UndefinedToken";
     }
     return "";
 }
