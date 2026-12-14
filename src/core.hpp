@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <vector>
 #include <utility>
+#include "results.hpp"
 
 template <typename T, typename N>
 constexpr T s_c(N&& v) noexcept {

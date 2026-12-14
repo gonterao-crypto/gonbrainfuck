@@ -1,6 +1,6 @@
 #include "class.hpp"
 
-OOKDECOMPILERRESULT OOKCOMPILER::DeCompile() {
+DECOMPILERRESULT OOKCOMPILER::DeCompile() {
     mProgram = "";
     for (int i = 0; i < mBrainfuckCode.length(); ++i) {
         char& a = mBrainfuckCode[i];
@@ -29,5 +29,5 @@ OOKDECOMPILERRESULT OOKCOMPILER::DeCompile() {
         }
     }
 
-    return OOKDECOMPILERRESULT::OK;
+    return DECOMPILERRESULT::OK;
 }

@@ -8,24 +8,13 @@ enum class OOKCOMPILERTOKEN : uint8_t {
     Question
 };
 
-enum class OOKCOMPILERRESULT {
-    OK,
-    InvalidOOKCount,
-    InvalidToken,
-    UndefinedQQ
-};
-
-enum class OOKDECOMPILERRESULT {
-    OK
-};
-
 class OOKCOMPILER {
     public:
         void Set(const char* ptr);
         void SetBrainfuckCode(const char* ptr);
         void SetGonExtMode(bool mode);
-        OOKCOMPILERRESULT Compile();
-        OOKDECOMPILERRESULT DeCompile();
+        COMPILERRESULT Compile();
+        DECOMPILERRESULT DeCompile();
 
         const char* GetBrainfuckCode();
         const char* GetOokCode();
@@ -35,12 +24,3 @@ class OOKCOMPILER {
         bool mIsComment = false;
         bool mIsGonextMode = false;
 };
-
-inline const char* GetOOKCOMPILERRESULTStr(OOKCOMPILERRESULT a) {
-    switch(a) {
-        case OOKCOMPILERRESULT::OK: return "OK";
-        case OOKCOMPILERRESULT::InvalidOOKCount: return "InvalidOOKCount";
-        case OOKCOMPILERRESULT::InvalidToken: return "InvalidToken";
-        case OOKCOMPILERRESULT::UndefinedQQ: return "UndefinedQQ";
-    }
-}
