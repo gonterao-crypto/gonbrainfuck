@@ -12,5 +12,7 @@ void SetLanguagetype(const std::string_view paths, T& IOtype) {
         IOtype = T::BrainFuck;
     } else if (pathlanguage == ALLLANGUAGETYPE::Ook) {
         IOtype = T::Ook;
+    } else if (pathlanguage == ALLLANGUAGETYPE::Blub) {
+        IOtype = T::Blub;
     }
 }

@@ -54,6 +54,15 @@ int GONBRAINFUCK::Run() {
                 NowCode = ookCompiler.GetOokCode();
             }
         }
+        if (nowPipeLineStep.NowLanguage == ALLLANGUAGETYPE::Blub) {
+            if (nowPipeLineStep.ToLanguage == ALLLANGUAGETYPE::Ook) {
+                BLUBCOMPILER blubCompiler{};
+                blubCompiler.Set(NowCode.c_str());
+                COMPILERRESULT r = blubCompiler.Compile();
+                if (r != COMPILERRESULT::OK) { return 1; } // TASK: エラーメッセージ
+                NowCode = blubCompiler.GetOokCode();
+            }
+        }
     }
 
     if (mRunInfo.RunMode == RUNMODE::Convert || mRunInfo.RunMode == RUNMODE::ConvertRun) {

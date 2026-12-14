@@ -3,6 +3,7 @@
 #include "../core.hpp"
 #include INCLUDE_INDEX(../interpreter)
 #include INCLUDE_INDEX(../ook)
+#include INCLUDE_INDEX(../blub)
 #include <iostream>
 #include <ios>
 #include <string>
