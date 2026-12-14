@@ -77,9 +77,7 @@ int GONBRAINFUCK::Run() {
             interpreter.SetHandler(brkhandler);
             interpreter.Start();
         }
-
     }
-
 
 
 
