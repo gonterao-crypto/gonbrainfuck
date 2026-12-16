@@ -1,1 +1,1 @@
-.\program.exe -f = "tests/HelloWorld.blub" -cr -o    = "tests/HelloWorld.bf"
+.\program.exe -f = "tests/HelloWorld.bf" -c -o    = "tests/HelloWorldB.blub"

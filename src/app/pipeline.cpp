@@ -24,6 +24,11 @@ void GONBRAINFUCK::CreatePipeLine() {
         }
     }
     if (outa != ALLLANGUAGETYPE::BrainFuck) {
-        pipeLine.push_back({CONVERTSTEPTYPE::Decompile, ALLLANGUAGETYPE::BrainFuck, outa, ""});
+        if (outa == ALLLANGUAGETYPE::Blub) {
+            pipeLine.push_back({CONVERTSTEPTYPE::Decompile, ALLLANGUAGETYPE::BrainFuck, ALLLANGUAGETYPE::Ook, ""});
+            pipeLine.push_back({CONVERTSTEPTYPE::Decompile, ALLLANGUAGETYPE::Ook, ALLLANGUAGETYPE::Blub, ""});
+        } else {
+            pipeLine.push_back({CONVERTSTEPTYPE::Decompile, ALLLANGUAGETYPE::BrainFuck, outa, ""});
+        }
     } // TASK: BFSを使用したパイプライン構築
 }

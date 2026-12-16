@@ -43,6 +43,12 @@ int GONBRAINFUCK::Run() {
                 COMPILERRESULT r = ookCompiler.Compile();
                 if (r != COMPILERRESULT::OK) { return 1; } // TASK: エラーメッセージ
                 NowCode = ookCompiler.GetBrainfuckCode();
+            } else if (nowPipeLineStep.ToLanguage == ALLLANGUAGETYPE::Blub) {
+                BLUBCOMPILER blubCompiler{};
+                blubCompiler.SetOokCode(NowCode.c_str());
+                DECOMPILERRESULT r = blubCompiler.DeCompile();
+                if (r != DECOMPILERRESULT::OK) { return 1; } // TASK: エラーメッセージ
+                NowCode = blubCompiler.GetBlubCode();
             }
         }
         if (nowPipeLineStep.NowLanguage == ALLLANGUAGETYPE::BrainFuck) {
