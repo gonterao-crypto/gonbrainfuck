@@ -39,7 +39,7 @@ uint8_t BRAINFUCKINTERPRETER::GetCell(size_t Address) {
     return mCells[Address].Data;
 }
 
-INTERPRETERCOMPILERESULT BRAINFUCKINTERPRETER::Compile() {
+COMPILERRESULT BRAINFUCKINTERPRETER::Compile() {
     const char* ptr = mProgram;
     while (*ptr != '\0') {
         if (*ptr == '>') {
@@ -87,7 +87,7 @@ INTERPRETERCOMPILERESULT BRAINFUCKINTERPRETER::Compile() {
         if (n.Type == INTERPRETERINSTRUCTIONTYPE::LOOP) {
             loopStack.push(i);
         } else if (n.Type == INTERPRETERINSTRUCTIONTYPE::END) {
-            if (loopStack.empty()) return INTERPRETERCOMPILERESULT::NotFoundLoop;
+            if (loopStack.empty()) return COMPILERRESULT::NotFoundLoop;
             size_t p = loopStack.top();
             loopStack.pop();
 
@@ -96,8 +96,8 @@ INTERPRETERCOMPILERESULT BRAINFUCKINTERPRETER::Compile() {
         }
     }
     if (!loopStack.empty()) {
-        return INTERPRETERCOMPILERESULT::NotFoundEnd;
+        return COMPILERRESULT::NotFoundEnd;
     }
 
-    return INTERPRETERCOMPILERESULT::OK;
+    return COMPILERRESULT::OK;
 }

@@ -7,9 +7,6 @@ struct INTERPRETERTAPECELL {
 };
 
 enum class INTERPRETERCOMPILERESULT {
-    OK,
-    NotFoundLoop,
-    NotFoundEnd,
 };
 
 enum class INTERPRETERINSTRUCTIONTYPE {
@@ -57,7 +54,7 @@ class BRAINFUCKINTERPRETER {
         uint8_t GetCell(size_t Address);
         void SetHandler(bool (*BRKFunc)(INTERPRETERBRKINFO info));
 
-        INTERPRETERCOMPILERESULT Compile();
+        COMPILERRESULT Compile();
     private:
         INTERPRETERTAPECELL NowCellRead();
         INTERPRETERTAPECELL NextCellRead();
