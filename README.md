@@ -14,6 +14,8 @@
 
 * ぬこ氏によって作成されたbraincrashの実行
 
+* blubの変換
+
 ## gon-brainfuckとは？？
 
 gonが~~勝手に~~改造したbrainfuckの派生言語
