@@ -12,6 +12,10 @@ enum class CONVERTRESULT {
 
 using F_CONVERTFUNC = CONVERTRESULT (APPCONVERTER::*)(const std::string& Str, std::string& Out);
 
+struct CONVERTSTEP {
+    F_CONVERTFUNC Func = nullptr;
+};
+
 constexpr inline const char* GetConvertResultStr(const CONVERTRESULT a) {
     switch (a) {
         case CONVERTRESULT::OK: { return "OK"; }
@@ -22,7 +26,3 @@ constexpr inline const char* GetConvertResultStr(const CONVERTRESULT a) {
 
     return "";
 }
-
-struct CONVERTSTEP {
-    F_CONVERTFUNC Func = nullptr;
-};

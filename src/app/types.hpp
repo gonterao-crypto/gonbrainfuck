@@ -36,14 +36,6 @@ enum class CONVERTSTEPTYPE {
     Decompile
 };
 
-struct CONVERTSTEP {
-    CONVERTSTEPTYPE Type = CONVERTSTEPTYPE::Compile;
-    ALLLANGUAGETYPE NowLanguage = ALLLANGUAGETYPE::BrainFuck;
-    ALLLANGUAGETYPE ToLanguage = ALLLANGUAGETYPE::BrainFuck;
-
-    std::string Str{};
-};
-
 struct RUNINFO {
     INLANGUAGETYPE InType = INLANGUAGETYPE::BrainFuck;
     OUTLANGUAGETYPE OutType = OUTLANGUAGETYPE::BrainFuck;

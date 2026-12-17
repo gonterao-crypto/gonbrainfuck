@@ -36,38 +36,10 @@ int GONBRAINFUCK::Run() {
 
     for (int i = 0; i < mRunInfo.PipeLine.size(); ++i) {
         CONVERTSTEP& nowPipeLineStep = mRunInfo.PipeLine[i];
-        if (nowPipeLineStep.NowLanguage == ALLLANGUAGETYPE::Ook) {
-            if (nowPipeLineStep.ToLanguage == ALLLANGUAGETYPE::BrainFuck) {
-                OOKCOMPILER ookCompiler{};
-                ookCompiler.Set(NowCode.c_str());
-                COMPILERRESULT r = ookCompiler.Compile();
-                if (r != COMPILERRESULT::OK) { return 1; } // TASK: エラーメッセージ
-                NowCode = ookCompiler.GetBrainfuckCode();
-            } else if (nowPipeLineStep.ToLanguage == ALLLANGUAGETYPE::Blub) {
-                BLUBCOMPILER blubCompiler{};
-                blubCompiler.SetOokCode(NowCode.c_str());
-                DECOMPILERRESULT r = blubCompiler.DeCompile();
-                if (r != DECOMPILERRESULT::OK) { return 1; } // TASK: エラーメッセージ
-                NowCode = blubCompiler.GetBlubCode();
-            }
-        }
-        if (nowPipeLineStep.NowLanguage == ALLLANGUAGETYPE::BrainFuck) {
-            if (nowPipeLineStep.ToLanguage == ALLLANGUAGETYPE::Ook) {
-                OOKCOMPILER ookCompiler{};
-                ookCompiler.SetBrainfuckCode(NowCode.c_str());
-                DECOMPILERRESULT r = ookCompiler.DeCompile();
-                if (r != DECOMPILERRESULT::OK) { return 1; } // TASK: エラーメッセージ
-                NowCode = ookCompiler.GetOokCode();
-            }
-        }
-        if (nowPipeLineStep.NowLanguage == ALLLANGUAGETYPE::Blub) {
-            if (nowPipeLineStep.ToLanguage == ALLLANGUAGETYPE::Ook) {
-                BLUBCOMPILER blubCompiler{};
-                blubCompiler.Set(NowCode.c_str());
-                COMPILERRESULT r = blubCompiler.Compile();
-                if (r != COMPILERRESULT::OK) { return 1; } // TASK: エラーメッセージ
-                NowCode = blubCompiler.GetOokCode();
-            }
+        CONVERTRESULT res = ( mConverter.*(nowPipeLineStep.Func))(NowCode, NowCode);
+        if (res != CONVERTRESULT::OK) {
+            GConsoleOut( GetConvertResultStr(res) );
+            return 1;
         }
     }
 

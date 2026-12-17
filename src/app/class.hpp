@@ -5,6 +5,8 @@
 #include INCLUDE_INDEX(../interpreter)
 #include INCLUDE_INDEX(../ook)
 #include INCLUDE_INDEX(../blub)
+#include INCLUDE_INDEX(../log)
+#include INCLUDE_INDEX(../converters)
 #include <iostream>
 #include <ios>
 #include <string>
@@ -22,4 +24,5 @@ class GONBRAINFUCK {
         PARSENAMETYPE ArgsParseShortName(std::string_view s);
         void CreatePipeLine();
         RUNINFO mRunInfo{};
+        APPCONVERTER mConverter{};
 };
