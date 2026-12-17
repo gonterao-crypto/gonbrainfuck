@@ -1,6 +1,7 @@
 #pragma once
 
 #include "../core.hpp"
+#include "../planguage.hpp"
 #include <iostream>
 #include <ios>
 #include <string>
@@ -12,27 +13,6 @@ enum class PARSENAMETYPE {
     None,
     Path,
     Code
-};
-
-enum class INLANGUAGETYPE {
-    BrainFuck = 1,
-    JPBrainCrash = 2,
-    Ook = 3,
-    Blub = 4
-};
-
-enum class OUTLANGUAGETYPE {
-    BrainFuck = 1,
-    JPBrainCrash = 2,
-    Ook = 3,
-    Blub = 4
-};
-
-enum class ALLLANGUAGETYPE {
-    BrainFuck = 1,
-    JPBrainCrash = 2,
-    Ook = 3,
-    Blub = 4
 };
 
 enum class INFCMODE {

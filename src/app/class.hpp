@@ -1,6 +1,7 @@
 #pragma once
 
 #include "../core.hpp"
+#include "../planguage.hpp"
 #include INCLUDE_INDEX(../interpreter)
 #include INCLUDE_INDEX(../ook)
 #include INCLUDE_INDEX(../blub)

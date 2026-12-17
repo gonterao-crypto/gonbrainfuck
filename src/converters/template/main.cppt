@@ -1,0 +1,7 @@
+#include "../class.hpp"
+
+CONVERTRESULT APPCONVERTER::OokToBF(const std::string& Str, std::string& Out) {
+
+
+    return CONVERTRESULT::OK;
+}
