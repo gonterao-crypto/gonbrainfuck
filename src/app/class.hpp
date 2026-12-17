@@ -3,7 +3,6 @@
 #include "../core.hpp"
 #include "../planguage.hpp"
 #include INCLUDE_INDEX(../interpreter)
-#include INCLUDE_INDEX(../ook)
 #include INCLUDE_INDEX(../log)
 #include INCLUDE_INDEX(../converters)
 #include <iostream>
