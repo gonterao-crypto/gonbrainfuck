@@ -3,32 +3,33 @@
 enum class COMPILERRESULT {
     OK,
     NotFoundLoop,
-    NotFoundEnd,
-    InvalidCount,
-    InvalidToken,
-    UndefinedToken
+    NotFoundEnd
 };
-
-enum class DECOMPILERRESULT {
-    OK
-};
-
 
 inline const char* GetCOMPILERRESULTStr(COMPILERRESULT a) {
     switch(a) {
-        case COMPILERRESULT::OK: return "OK";
-        case COMPILERRESULT::NotFoundLoop: return "NotFoundLoop";
-        case COMPILERRESULT::NotFoundEnd: return "NotFoundEnd";
-        case COMPILERRESULT::InvalidCount: return "InvalidCount";
-        case COMPILERRESULT::InvalidToken: return "InvalidToken";
-        case COMPILERRESULT::UndefinedToken: return "UndefinedToken";
+        case COMPILERRESULT::OK: { return "OK"; }
+        case COMPILERRESULT::NotFoundLoop: { return "NotFoundLoop"; }
+        case COMPILERRESULT::NotFoundEnd: { return "NotFoundEnd"; }
     }
     return "";
 }
 
-inline const char* GetDECOMPILERRESULTStr(DECOMPILERRESULT a) {
-    switch(a) {
-        case DECOMPILERRESULT::OK: return "OK";
+enum class CONVERTRESULT {
+    OK,
+    InvalidTokenCount,
+    InvalidToken,
+    UndefinedToken
+};
+
+
+constexpr inline const char* GetConvertResultStr(const CONVERTRESULT a) {
+    switch (a) {
+        case CONVERTRESULT::OK: { return "OK"; }
+        case CONVERTRESULT::InvalidTokenCount: { return "InvalidTokenCount"; }
+        case CONVERTRESULT::InvalidToken: { return "InvalidToken"; }
+        case CONVERTRESULT::UndefinedToken: { return "UndefinedToken"; }
     }
+
     return "";
 }
