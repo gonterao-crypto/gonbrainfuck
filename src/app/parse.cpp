@@ -98,7 +98,7 @@ int GONBRAINFUCK::ArgsParse(int argc, char* argv[]) {
                         std::string_view t = GetNextString(i, b);
                         mRunInfo.InMode = INFCMODE::InlineCode;
                         mRunInfo.InCode = t;
-                    } else if (s == "infile") {
+                    } else if (s == "input") {
                         std::string_view t = GetNextString(i, b);
                         mRunInfo.InMode = INFCMODE::File;
                         mRunInfo.InFilepath = t;
@@ -154,7 +154,17 @@ int GONBRAINFUCK::ArgsParse(int argc, char* argv[]) {
 
     
     if (!mRunInfo.IsRun) {
-        GConsoleOut("===Help==="); // TASK: ヘルプ画面の追加
+        GConsoleOut("==========================Help==========================");
+        GConsoleOut("+----+------------+---------------+---------------------+");
+        GConsoleOut("|shrt|long name---|params---------|desc-----------------|");
+        GConsoleOut("|-h  |--help      |none           |show help            |");
+        GConsoleOut("|-i  |--inlinecode|[code]         |in code set          |");
+        GConsoleOut("|-f  |--input     |[filepath]     |in file path set     |");
+        GConsoleOut("|-o  |--output    |[filepath]     |out file path set    |");
+        GConsoleOut("|-c  |--convert   |none           |set convert only mode|");
+        GConsoleOut("|-r  |--run       |none           |set run only mode    |");
+        GConsoleOut("|-cr |--convertrun|none           |-c + -r mode         |");
+        GConsoleOut("+----+------------+---------------+---------------------+");
         return 0;
     }
 
