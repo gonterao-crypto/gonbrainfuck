@@ -24,7 +24,11 @@ int GONBRAINFUCK::Run() {
         NowCode = mRunInfo.InCode;
     } else if (mRunInfo.InMode == INFCMODE::File) {
         std::ifstream ifs(mRunInfo.InFilepath);
-        if (!ifs.is_open()) { return 1; } // TASK: エラーメッセージ
+        if (!ifs.is_open()) {
+            GConsoleError("Not File Open at");
+            GConsoleError(mRunInfo.InFilepath);
+            return 1;
+        }
 
         std::string t{};
         while (std::getline(ifs, t)) {
@@ -41,7 +45,7 @@ int GONBRAINFUCK::Run() {
         CONVERTRESULT res = ( mConverter.*(nowPipeLineStep.Func))(NowCode, b);
         std::swap(NowCode, b);
         if (res != CONVERTRESULT::OK) {
-            GConsoleOut( GetConvertResultStr(res) );
+            GConsoleError( GetConvertResultStr(res) );
             return 1;
         }
     }
@@ -51,7 +55,11 @@ int GONBRAINFUCK::Run() {
             std::cout << NowCode << std::endl;
         } else if (mRunInfo.OutMode == OUTFCMODE::File) {
             std::ofstream ofs(mRunInfo.OutFilepath);
-            if (!ofs.is_open()) { return 1; } // TASK: エラーメッセージ
+            if (!ofs.is_open()) {
+                GConsoleError("Not File Open at");
+                GConsoleError(mRunInfo.OutFilepath);
+                return 1;
+            }
             ofs << NowCode << std::endl;
         }
     }
@@ -62,10 +70,12 @@ int GONBRAINFUCK::Run() {
         interpreter.SetOutStream(&(std::cout));
         interpreter.SetInStream(&(std::cin));
         interpreter.Init();
-        COMPILERRESULT r2 = interpreter.Compile();
-        if (r2 == COMPILERRESULT::OK) { // TASK: エラーメッセージ
+        COMPILERRESULT cr = interpreter.Compile();
+        if (cr == COMPILERRESULT::OK) {
             interpreter.SetHandler(brkhandler);
             interpreter.Start();
+        } else {
+            GConsoleError( GetCOMPILERRESULTStr(cr) );
         }
     }
     return 0;

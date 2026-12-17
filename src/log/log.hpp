@@ -4,3 +4,4 @@
 #include <string>
 
 void GConsoleOut(const std::string& a);
+void GConsoleError(const std::string& a);
