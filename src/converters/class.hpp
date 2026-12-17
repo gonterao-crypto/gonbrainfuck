@@ -16,6 +16,8 @@ class APPCONVERTER {
 
         CONVERTRESULT BFToOok(const std::string& Str, std::string& Out);
         CONVERTRESULT OokToBF(const std::string& Str, std::string& Out);
+        CONVERTRESULT OokToBlub(const std::string& Str, std::string& Out);
+        CONVERTRESULT BlubToOok(const std::string& Str, std::string& Out);
 
         bool SearchPipeLineRoot(ALLLANGUAGETYPE Start, ALLLANGUAGETYPE End, std::vector<CONVERTSTEP>& Out);
     private:

@@ -4,6 +4,8 @@
 APPCONVERTER::APPCONVERTER() {
     mNodes.emplace_back(ALLLANGUAGETYPE::BrainFuck, ALLLANGUAGETYPE::Ook, &APPCONVERTER::BFToOok);
     mNodes.emplace_back(ALLLANGUAGETYPE::Ook, ALLLANGUAGETYPE::BrainFuck, &APPCONVERTER::OokToBF);
+    mNodes.emplace_back(ALLLANGUAGETYPE::Ook, ALLLANGUAGETYPE::Blub, &APPCONVERTER::OokToBlub);
+    mNodes.emplace_back(ALLLANGUAGETYPE::Blub, ALLLANGUAGETYPE::Ook, &APPCONVERTER::BlubToOok);
 }
 
 

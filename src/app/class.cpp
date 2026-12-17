@@ -34,9 +34,12 @@ int GONBRAINFUCK::Run() {
     }
 
 
+    std::string b = "";
     for (int i = 0; i < mRunInfo.PipeLine.size(); ++i) {
-        CONVERTSTEP& nowPipeLineStep = mRunInfo.PipeLine[i];
-        CONVERTRESULT res = ( mConverter.*(nowPipeLineStep.Func))(NowCode, NowCode);
+        const CONVERTSTEP& nowPipeLineStep = mRunInfo.PipeLine[i];
+        b.clear();
+        CONVERTRESULT res = ( mConverter.*(nowPipeLineStep.Func))(NowCode, b);
+        std::swap(NowCode, b);
         if (res != CONVERTRESULT::OK) {
             GConsoleOut( GetConvertResultStr(res) );
             return 1;
