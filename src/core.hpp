@@ -22,6 +22,6 @@ constexpr T c_c(N&& v) noexcept {
     return const_cast<T>(std::forward<N>(v));
 }
 template <typename T, typename N>
-constexpr T d_c(N&& v) noexcept {
+constexpr T d_c(N&& v) {
     return dynamic_cast<T>(std::forward<N>(v));
 }
