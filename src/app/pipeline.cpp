@@ -8,5 +8,9 @@ void GONBRAINFUCK::CreatePipeLine() {
     ALLLANGUAGETYPE ina = s_c<ALLLANGUAGETYPE>(in);
     ALLLANGUAGETYPE outa = s_c<ALLLANGUAGETYPE>(out);
 
+    if (ina == outa) {
+        return;
+    }
+
     mConverter.SearchPipeLineRoot(ina, outa, mRunInfo.PipeLine);
 }
