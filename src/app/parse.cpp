@@ -65,11 +65,9 @@ PARSENAMETYPE GONBRAINFUCK::ArgsParseShortName(std::string_view s) {
         mRunInfo.OutMode = OUTFCMODE::File;
         return PARSENAMETYPE::Path;
     } else if (s == "c") {
-        mRunInfo.RunMode = RUNMODE::Convert;
+        mRunInfo.RunMode |= RUNMODE::Convert;
     } else if (s == "r") {
-        mRunInfo.RunMode = RUNMODE::Run;
-    } else if (s == "cr") {
-        mRunInfo.RunMode = RUNMODE::ConvertRun;
+        mRunInfo.RunMode |= RUNMODE::Run;
     }
     return PARSENAMETYPE::None;
 }
@@ -115,7 +113,7 @@ int GONBRAINFUCK::ArgsParse(int argc, char* argv[]) {
                     } else if (s == "run") {
                         mRunInfo.RunMode = RUNMODE::Run;
                     } else if (s == "convertandrun") {
-                        mRunInfo.RunMode = RUNMODE::ConvertRun;
+                        mRunInfo.RunMode = RUNMODE::Convert | RUNMODE::Run;
                     }
                 } else {
 
