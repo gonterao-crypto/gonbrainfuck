@@ -50,7 +50,7 @@ int GONBRAINFUCK::Run() {
         }
     }
 
-    if (mRunInfo.RunMode == RUNMODE::Convert || mRunInfo.RunMode == RUNMODE::ConvertRun) {
+    if (r2b(mRunInfo.RunMode & RUNMODE::Convert)) {
         if (mRunInfo.OutMode == OUTFCMODE::Console) {
             std::cout << NowCode << std::endl;
         } else if (mRunInfo.OutMode == OUTFCMODE::File) {
@@ -64,7 +64,7 @@ int GONBRAINFUCK::Run() {
         }
     }
 
-    if (mRunInfo.RunMode == RUNMODE::Run || mRunInfo.RunMode == RUNMODE::ConvertRun) {
+    if (r2b(mRunInfo.RunMode & RUNMODE::Run)) {
         BRAINFUCKINTERPRETER interpreter{};
         interpreter.Set(NowCode.c_str());
         interpreter.SetOutStream(&(std::cout));

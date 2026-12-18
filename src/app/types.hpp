@@ -25,16 +25,33 @@ enum class OUTFCMODE {
     Console
 };
 
-enum class RUNMODE {
-    Convert,
-    Run,
-    ConvertRun
+enum class RUNMODE : uint8_t {
+    Convert = 0b01,
+    Run = 0b10
 };
 
 enum class CONVERTSTEPTYPE {
     Compile,
     Decompile
 };
+
+
+
+
+inline constexpr RUNMODE operator|(RUNMODE a, RUNMODE b) {
+    return s_c<RUNMODE>(s_c<uint8_t>(a) | s_c<uint8_t>(b));
+}
+inline constexpr RUNMODE operator&(RUNMODE a, RUNMODE b) {
+    return s_c<RUNMODE>(s_c<uint8_t>(a) & s_c<uint8_t>(b));
+}
+inline constexpr RUNMODE operator|=(RUNMODE& a, RUNMODE b) {
+    a = a | b;
+    return a;
+}
+inline constexpr bool r2b(RUNMODE a) {
+    return s_c<bool>(a);
+}
+
 
 struct RUNINFO {
     INLANGUAGETYPE InType = INLANGUAGETYPE::BrainFuck;
@@ -46,6 +63,6 @@ struct RUNINFO {
     std::string OutFilepath{};
     std::ostream* LogFilePath = nullptr;
     bool IsRun = true;
-    RUNMODE RunMode = RUNMODE::ConvertRun;
+    RUNMODE RunMode = RUNMODE::Convert | RUNMODE::Run;
     std::vector<CONVERTSTEP> PipeLine{};
 };
